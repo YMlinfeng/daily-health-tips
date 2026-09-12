@@ -7,5 +7,14 @@
     "sources": [
       "2026-09-12-flu-shot-timing"
     ]
+  },
+  {
+    "term": "昼夜节律",
+    "explanation": "人体约24小时一轮的生理时钟，调控睡眠、体温、激素分泌等周期变化",
+    "count": 1,
+    "firstCollectedAt": "2026-09-12T23:32:03",
+    "sources": [
+      "2026-09-12-morning-light-circadian"
+    ]
   }
 ]
