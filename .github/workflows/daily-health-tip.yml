@@ -1,0 +1,32 @@
+name: Daily Health Tip
+
+on:
+  schedule:
+    # 每天北京时间 08:22（UTC 00:22）
+    - cron: "22 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-health-tip
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Configure git identity
+        run: |
+          git config user.name "YMlinfeng"
+          git config user.email "74235822+YMlinfeng@users.noreply.github.com"
+
+      - name: Create health tip, commit and push
+        run: python3 update_health_tip.py
